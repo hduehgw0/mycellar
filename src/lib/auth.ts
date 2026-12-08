@@ -41,7 +41,7 @@ export const auth = betterAuth({
     },
   },
   session: {
-    // DB セッションだが、cookie キャッシュで毎リクエストの DB リードを減らす（→ ADR-0010）。
+    // DB セッションだが、cookie キャッシュで毎リクエストの DB リードを減らす（→ ADR auth/0003）。
     cookieCache: { enabled: true, maxAge: 5 * 60 },
   },
   // 本番は中継のプロフィールを受け取らない。開けておくと、OAUTH_PROXY_SECRET を知る preview のコードが、本番で誰にでもなれる。

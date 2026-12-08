@@ -12,7 +12,7 @@ datasource db {
   provider = "postgresql"
 }
 
-/// アプリの利用者。Better Auth の要求スキーマに従う（better-auth CLI 生成・手設計しない → ADR-0010）。
+/// アプリの利用者。Better Auth の要求スキーマに従う（better-auth CLI 生成・手設計しない → ADR auth/0003）。
 model User {
   id            String       @id @default(cuid())
   /// Google から取得。
@@ -86,7 +86,7 @@ model UserBottle {
   @@map("user_bottle")
 }
 
-/// Better Auth が要求する認証モデル（手設計しない → ADR-0010）。
+/// Better Auth が要求する認証モデル（手設計しない → ADR auth/0003）。
 model Session {
   id        String   @id
   expiresAt DateTime
@@ -103,7 +103,7 @@ model Session {
   @@map("session")
 }
 
-/// Better Auth が要求する認証モデル（手設計しない → ADR-0010）。
+/// Better Auth が要求する認証モデル（手設計しない → ADR auth/0003）。
 model Account {
   id                    String    @id
   accountId             String
@@ -124,7 +124,7 @@ model Account {
   @@map("account")
 }
 
-/// Better Auth が要求する認証モデル（手設計しない → ADR-0010）。
+/// Better Auth が要求する認証モデル（手設計しない → ADR auth/0003）。
 model Verification {
   id         String   @id
   identifier String

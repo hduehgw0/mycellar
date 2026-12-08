@@ -1,8 +1,8 @@
 import { TabBar } from "./tab-bar";
 
 // タブの行き先（/whiskies・/stats・/account）を覆うシェル。タブバーが出るのはここだけ。
-// 認証（requireSession）は各 page に残す：layout は同一 layout を共有するルート間の
-// クライアント遷移で再レンダリングされず、認証境界にならないため（→ ADR-0010）。
+// 認証（requireSession）は各 page に残す（→ ADR auth/0003）：layout は同一 layout を共有する
+// ルート間のクライアント遷移で再レンダリングされず、認証境界にならないため。
 export default function SectionsLayout({
   children,
 }: {

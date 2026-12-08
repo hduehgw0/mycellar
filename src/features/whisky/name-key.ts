@@ -1,4 +1,4 @@
-// 製品名の重複判定に使う nameKey を作る（→ docs/adr.md ADR-0016）。
+// 製品名の重複判定に使う nameKey を作る（→ ADR product-identity/0002）。
 // nameKey は列に保存されるため、規則を変えると既存の行と比べられなくなる。
 export function toNameKey(name: string): string {
   return (
