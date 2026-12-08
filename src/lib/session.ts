@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 
 // 認証（ログイン確認）はこの getSession で行う。所有権などの認可はデータ取得側（where に userId）で担い、
-// middleware は認可の根拠にしない（→ ADR-0010）。
+// middleware は認可の根拠にしない（→ ADR auth/0003）。
 export async function getSession() {
   return auth.api.getSession({ headers: await headers() });
 }

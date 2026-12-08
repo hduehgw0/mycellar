@@ -12,13 +12,13 @@
 
 ### ツールが強制（設定するだけ）
 
-| 目的     | ツール                                               | 補足                                                                                               |
-| -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 整形     | Prettier（＋ `prettier-plugin-tailwindcss`）         | 保存時に自動整形。Tailwind のクラス順も自動整列                                                    |
-| 静的解析 | ESLint（`eslint-config-next`）                       | React / Next / アクセシビリティ（jsx-a11y）ルール込み                                              |
-| 競合回避 | `eslint-config-prettier`                             | 整形系ルールを ESLint 側で無効化し Prettier に委ねる                                               |
-| 型       | TypeScript（strict）                                 | `create-next-app` の strict をそのまま使う                                                         |
-| 構成     | ESLint（`no-restricted-imports`・`import/no-cycle`） | Prisma の import を `queries.ts`・`mutations.ts` に絞り、import の循環を止める（→ ADR-0023・0024） |
+| 目的     | ツール                                               | 補足                                                                                                                      |
+| -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 整形     | Prettier（＋ `prettier-plugin-tailwindcss`）         | 保存時に自動整形。Tailwind のクラス順も自動整列                                                                           |
+| 静的解析 | ESLint（`eslint-config-next`）                       | React / Next / アクセシビリティ（jsx-a11y）ルール込み                                                                     |
+| 競合回避 | `eslint-config-prettier`                             | 整形系ルールを ESLint 側で無効化し Prettier に委ねる                                                                      |
+| 型       | TypeScript（strict）                                 | `create-next-app` の strict をそのまま使う                                                                                |
+| 構成     | ESLint（`no-restricted-imports`・`import/no-cycle`） | Prisma の import を `queries.ts`・`mutations.ts` に絞り、import の循環を止める（→ ADR backend/0005・code-structure/0001） |
 
 - HTML/CSS 専用リンタ（markuplint / stylelint）は**使わない**（React/JSX ＋ Tailwind 構成では価値が薄い）。
 - CSS は基本書かない（Tailwind のクラスで完結）。`globals.css` のみ例外で、整形は Prettier・品質は目視で十分。
@@ -44,12 +44,12 @@
 - **Testing Trophy** を採用（静的 → 単体 → 結合 → E2E）。各層の比重はコスト対効果とプロジェクトの状況で調整する（本プロジェクトは結合を厚く、E2E は主要導線のみ）。
 - カバレッジの数値目標は追わない（数合わせのテストは書かない）。
 
-| レベル         | 対象                                                                                    | ツール     | 時期       |
-| -------------- | --------------------------------------------------------------------------------------- | ---------- | ---------- |
-| 静的           | ESLint / Prettier / TS strict（上記「コードスタイル」）                                 | —          | 常時       |
-| 単体           | zod スキーマ、集計・判定などの純ロジック                                                | Vitest     | 実装と併走 |
-| 結合（最重要） | 最重要箇所（認可・保存結果など）を、DB をモックせずテスト用 DB で確かめる（→ ADR-0019） | Vitest     | 実装と併走 |
-| E2E            | ログインから主要な操作を通す導線 1 本                                                   | Playwright | フェーズ 4 |
+| レベル         | 対象                                                                                            | ツール     | 時期       |
+| -------------- | ----------------------------------------------------------------------------------------------- | ---------- | ---------- |
+| 静的           | ESLint / Prettier / TS strict（上記「コードスタイル」）                                         | —          | 常時       |
+| 単体           | zod スキーマ、集計・判定などの純ロジック                                                        | Vitest     | 実装と併走 |
+| 結合（最重要） | 最重要箇所（認可・保存結果など）を、DB をモックせずテスト用 DB で確かめる（→ ADR testing/0001） | Vitest     | 実装と併走 |
+| E2E            | ログインから主要な操作を通す導線 1 本                                                           | Playwright | フェーズ 4 |
 
 ## Issue 起票
 
