@@ -39,15 +39,15 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 ### code-structure
 
-- [0001：コードを機能ごとのフォルダにまとめる](code-structure/0001-feature-folders.md)
+- [0002：コードを機能ごとのフォルダにまとめる](code-structure/0002-feature-folders.md)
 
 ### backend
 
 - [0001：読み取りは Server Component から Prisma を直接呼ぶ](backend/0001-read-in-server-components.md)
 - [0002：書き込みは Route Handler にする](backend/0002-write-with-route-handlers.md)
-- [0003：更新は PUT ではなく PATCH にする](backend/0003-patch-for-updates.md)
-- [0004：書き込みは Server Actions にする（backend/0002・backend/0003 の更新）](backend/0004-write-with-server-actions.md)
-- [0005：DB の読み書きを `queries.ts`・`mutations.ts` に集める（backend/0001 の更新）](backend/0005-queries-and-mutations.md)
+- [0004：更新は PUT ではなく PATCH にする](backend/0004-patch-for-updates.md)
+- [0006：書き込みは Server Actions にする（backend/0002・backend/0004 の更新）](backend/0006-write-with-server-actions.md)
+- [0007：DB の読み書きを `queries.ts`・`mutations.ts` に集める（backend/0001 の更新）](backend/0007-queries-and-mutations.md)
 
 ### auth
 
@@ -87,10 +87,10 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 ### testing
 
-- [0001：データ層のテストは、モックではなくテスト用 DB で回す](testing/0001-real-db-for-data-tests.md)
-- [0002：テスト用 DB は、手元も CI も Docker Compose で Postgres を立てる](testing/0002-docker-compose-test-db.md)
+- [0002：データ層のテストは、モックではなくテスト用 DB で回す](testing/0002-real-db-for-data-tests.md)
+- [0004：テスト用 DB は、手元も CI も Docker Compose で Postgres を立てる](testing/0004-docker-compose-test-db.md)
 
 ### database-environments
 
 - [0001：環境ごとに DB を分ける](database-environments/0001-separate-db-per-environment.md)
-- [0002：開発用 DB は手元の Docker で立て、テスト用とは compose ファイルを分ける](database-environments/0002-local-docker-dev-db.md)
+- [0003：開発用 DB は手元の Docker で立て、テスト用とは compose ファイルを分ける](database-environments/0003-local-docker-dev-db.md)

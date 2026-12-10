@@ -73,14 +73,14 @@
 
 ### 環境ごとの DB とマイグレーション
 
-環境ごとに別の DB を見る（→ ADR database-environments/0002）。
+環境ごとに別の DB を見る（→ ADR database-environments/0003）。
 
 | 環境     | DB                                                                 |
 | -------- | ------------------------------------------------------------------ |
 | ローカル | 手元の Docker の開発用 DB（`compose.yaml`）                        |
 | Preview  | Neon の preview ブランチ                                           |
 | 本番     | Neon の本番ブランチ                                                |
-| テスト   | テスト用 DB（手元も CI も `compose.test.yaml` → ADR testing/0002） |
+| テスト   | テスト用 DB（手元も CI も `compose.test.yaml` → ADR testing/0004） |
 
 **開発**：`pnpm prisma migrate dev`。`.env` の値が手元の DB を指すので、本番には届かない。
 
