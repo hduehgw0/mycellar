@@ -54,6 +54,7 @@ const quantitySchema = z
   .min(1, QUANTITY_MESSAGE)
   .max(99, QUANTITY_MESSAGE);
 
+// 地域はスコットランドのときだけ（→ ADR category-and-origin/0003）。
 const regionNeedsScotland = ({
   country,
   region,
