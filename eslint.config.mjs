@@ -6,7 +6,7 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // DB に触る場所を絞る（→ ADR backend/0007）。
+  // DB に触る場所を絞る（→ ADR code-structure/0003）。
   {
     files: ["src/**/*.{ts,tsx}"],
     ignores: [
@@ -33,7 +33,7 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  // 機能どうしも、機能の中も、import を循環させない（→ ADR code-structure/0002）。
+  // 機能どうしも、機能の中も、import を循環させない（→ ADR code-structure/0003）。
   {
     files: ["src/**/*.{ts,tsx}"],
     rules: { "import/no-cycle": "error" },
