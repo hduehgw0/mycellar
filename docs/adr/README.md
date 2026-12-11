@@ -7,9 +7,11 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - **記録は当時の判断であって、現在の前提ではない。** 要件と噛み合わないと感じたら、記録に合わせて要件を削らず、記録の側を疑い、開発者に提示する
 - 決定が変わったら書き換えず、新しい ADR で置き換える（例：auth/0002 → auth/0003）。古い ADR は状態の行だけ直す
 - 論点が混ざっていた ADR は、分けて別のファイルにした。分けた ADR は、元の日付と状態を写している
+- 番号は #198 で一度だけ、フォルダの中で決めた日の順に振り直した。それより前の Issue・PR・コミットに出てくる番号は、その時点の `docs/adr` で読む。以後は振り直さない
 
 ## 書き方
 
+- ADR にするのは、選ばなかった案がある・後から変えると高くつく・「なぜ？」と聞かれそう・docs やコードから理由が分からない、のどれかに当てはまる決定
 - 論点ごとのフォルダに、1 つの決定を 1 ファイルで置く。フォルダの名前は英語で、名前だけで何の話か 1 つに決まるようにする
 - ファイル名は `NNNN-<決めたこと>.md`（英語・小文字・ハイフン）。番号はフォルダごとに 0001 から振る
 - 参照は `<フォルダ>/NNNN` と書く（例：auth/0003）
@@ -36,24 +38,40 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0001：バックエンドは Next.js で書く](tech-stack/0001-nextjs-backend.md)
 - [0002：ORM は Prisma を採用する](tech-stack/0002-prisma.md)
 - [0003：Next.js のルーターは App Router を採用する](tech-stack/0003-app-router.md)
+- [0004：デプロイ先は Vercel にする](tech-stack/0004-vercel.md)
+- [0005：DB は Neon の PostgreSQL にする](tech-stack/0005-neon.md)
+- [0006：スタイルは Tailwind CSS で書く](tech-stack/0006-tailwind.md)
+- [0007：画面の部品は shadcn/ui で作る](tech-stack/0007-shadcn-ui.md)
+- [0008：フォームは react-hook-form で扱う](tech-stack/0008-react-hook-form.md)
+- [0009：テストのランナーは Vitest にする](tech-stack/0009-vitest.md)
 
 ### code-structure
 
-- [0001：コードを機能ごとのフォルダにまとめる](code-structure/0001-feature-folders.md)
+- [0001：ルートグループをタブバーの有無で `(sections)`・`(focus)` に分ける](code-structure/0001-route-groups-by-tab-bar.md)
+- [0002：コードを機能ごとのフォルダにまとめる](code-structure/0002-feature-folders.md)
+- [0003：DB に触る場所と import の循環を ESLint で強制する](code-structure/0003-enforce-boundaries-with-eslint.md)
 
 ### backend
 
 - [0001：読み取りは Server Component から Prisma を直接呼ぶ](backend/0001-read-in-server-components.md)
 - [0002：書き込みは Route Handler にする](backend/0002-write-with-route-handlers.md)
-- [0003：更新は PUT ではなく PATCH にする](backend/0003-patch-for-updates.md)
-- [0004：書き込みは Server Actions にする（backend/0002・backend/0003 の更新）](backend/0004-write-with-server-actions.md)
-- [0005：DB の読み書きを `queries.ts`・`mutations.ts` に集める（backend/0001 の更新）](backend/0005-queries-and-mutations.md)
+- [0003：一覧は全件を取り、絞り込み・検索はブラウザでする](backend/0003-fetch-all-and-filter-in-browser.md)
+- [0004：更新は PUT ではなく PATCH にする](backend/0004-patch-for-updates.md)
+- [0005：製品の更新は行をロックして、二重送信での数え違いを防ぐ](backend/0005-lock-row-on-update.md)
+- [0006：書き込みは Server Actions にする（backend/0002・backend/0004 の更新）](backend/0006-write-with-server-actions.md)
+- [0007：DB の読み書きを `queries.ts`・`mutations.ts` に集める（backend/0001 の更新）](backend/0007-queries-and-mutations.md)
+- [0008：書き込みのアクションは next-safe-action で作る](backend/0008-next-safe-action.md)
+- [0009：画面はアクションを `handleSubmit` の中で呼び、成功した後に移るのも画面にする](backend/0009-call-actions-in-handle-submit.md)
+- [0010：書き込みの後は `refresh()` で表示を作り直し、`revalidatePath` は使わない](backend/0010-refresh-after-write.md)
 
 ### auth
 
 - [0001：ログインは Google OAuth にし、パスワードを持たない](auth/0001-google-oauth.md)
 - [0002：認証ライブラリは auth.js にする](auth/0002-authjs.md)
 - [0003：認証ライブラリを Better Auth に変更する（auth/0002 の更新）](auth/0003-better-auth.md)
+- [0004：ログインの確認はページとアクションで行い、layout・proxy には置かない](auth/0004-check-session-in-pages-and-actions.md)
+- [0005：認可は `where` に `userId` を入れた 1 クエリで行い、他人の id も無い id も 404 にする](auth/0005-authorize-with-userid-in-where.md)
+- [0006：preview でも Google でログインできるよう、本番が OAuth Proxy で中継する](auth/0006-oauth-proxy-for-preview.md)
 
 ### image-storage
 
@@ -70,6 +88,7 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 - [0001：同一性は導出列に持ち、DB の一意制約で保証する](product-identity/0001-identity-key.md)
 - [0002：同一性は製品名の正規化列で判定する（product-identity/0001 の更新）](product-identity/0002-name-key.md)
+- [0003：同じ製品名は保存を止め、既存の製品へ辿れるようにする](product-identity/0003-block-duplicate-names.md)
 
 ### category-and-origin
 
@@ -81,16 +100,27 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 - [0001：樽を固定リストで持つ](cask/0001-fixed-cask-list.md)
 
+### age
+
+- [0001：年数の「NAS」と「未確認」を `isNas` 列で区別する](age/0001-is-nas-flag.md)
+
 ### validation
 
 - [0001：値の妥当性は zod で守り、DB に CHECK 制約を置かない](validation/0001-zod-not-check-constraints.md)
 
 ### testing
 
-- [0001：データ層のテストは、モックではなくテスト用 DB で回す](testing/0001-real-db-for-data-tests.md)
-- [0002：テスト用 DB は、手元も CI も Docker Compose で Postgres を立てる](testing/0002-docker-compose-test-db.md)
+- [0001：テストは Testing Trophy の考え方で書く](testing/0001-testing-trophy.md)
+- [0002：データ層のテストは、モックではなくテスト用 DB で回す](testing/0002-real-db-for-data-tests.md)
+- [0003：E2E は今は入れない](testing/0003-no-e2e-for-now.md)
+- [0004：テスト用 DB は、手元も CI も Docker Compose で Postgres を立てる](testing/0004-docker-compose-test-db.md)
+
+### ci
+
+- [0001：CI は静的検査とテストに絞り、ビルドは Vercel に任せる](ci/0001-static-checks-and-tests.md)
 
 ### database-environments
 
 - [0001：環境ごとに DB を分ける](database-environments/0001-separate-db-per-environment.md)
-- [0002：開発用 DB は手元の Docker で立て、テスト用とは compose ファイルを分ける](database-environments/0002-local-docker-dev-db.md)
+- [0002：マイグレーションは Vercel のビルドの最初に流す](database-environments/0002-migrate-in-vercel-build.md)
+- [0003：開発用 DB は手元の Docker で立て、テスト用とは compose ファイルを分ける](database-environments/0003-local-docker-dev-db.md)
