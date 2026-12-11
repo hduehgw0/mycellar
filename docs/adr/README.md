@@ -118,6 +118,7 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 ### ci
 
 - [0001：CI は静的検査とテストに絞り、ビルドは Vercel に任せる](ci/0001-static-checks-and-tests.md)
+- [0002：main へのマージの条件に、DB のテストと Vercel のビルドを足す](ci/0002-required-checks.md)
 
 ### database-environments
 
