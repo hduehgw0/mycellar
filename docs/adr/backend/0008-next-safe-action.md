@@ -2,6 +2,6 @@
 
 - **ステータス**：採用（2026-11-13）（#179）
 - **文脈**：書き込みを Server Actions にした（backend/0006）。外から直接 POST で呼べるので、どのアクションでもログインの確認と zod の検証が要る。HTTP のステータスも無いので、401・400・409・404 に代わる失敗の返し方も要る。
-- **決定**：アクションは next-safe-action で作る。ログインの確認は共通の `.use()` で行って `userId` を渡し、検証は `.inputSchema()` で行う。失敗は 3 つに分ける。重複は `data` の `{ status: "duplicate" }`、未ログインと想定外は `serverError`、検証は `validationErrors`。
+- **決定**：アクションは next-safe-action で作る。ログインの確認は共通の `.use()` で行って `userId` を渡し、検証は `.inputSchema()` で行う。失敗は 3 つに分ける。重複と対象が無いことは `data` の `status`（`"duplicate"`・`"notFound"`）、未ログインと想定外は `serverError`、検証は `validationErrors`。
 - **検討した代替案**：20 行ほどの関数を自作する … AI の調べではこれを勧めたが、型のジェネリクスを自分で保守することになる。ライブラリなら横断の処理を書かずに済み、ログやレート制限も足しやすい。実務で使う練習にもなる。
 - **結果**：書き込みの Route Handler を消した。セッション切れは想定内なので、`returnServerError` でログに出さずに返す。
