@@ -70,7 +70,7 @@ const nasHasNoAge = ({
   isNas?: boolean;
 }) => age == null || !isNas;
 
-// 値のルールの土台。アクションとフォームのスキーマはここから作り、ルールを二重に書かない（→ CLAUDE.md アーキの鉄則）。
+// 値のルールの土台。アクションとフォームのスキーマはここから作り、ルールを二重に書かない。
 // 既定値と項目間のルールは持たない。zod は refine 済みのスキーマを .partial() できない。
 const whiskyBaseSchema = z.object({
   name: z
