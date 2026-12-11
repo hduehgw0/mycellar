@@ -94,7 +94,8 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 - [0001：カテゴリ列は持たず、産地から導出する](category-and-origin/0001-derive-category-from-origin.md)
 - [0002：産地を `region`、その下位区分を `subRegion` で持つ](category-and-origin/0002-region-and-subregion.md)
-- [0003：国を `country`、地域を `region` とし、固定リストで持つ（category-and-origin/0002 の更新）](category-and-origin/0003-country-and-region.md)
+- [0003：国を `country`、地域を `region` とする（category-and-origin/0002 の更新）](category-and-origin/0003-country-and-region.md)
+- [0004：国と地域の値は、zod の固定リストで持つ](category-and-origin/0004-fixed-country-and-region-lists.md)
 
 ### cask
 
@@ -124,4 +125,5 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 - [0001：環境ごとに DB を分ける](database-environments/0001-separate-db-per-environment.md)
 - [0002：マイグレーションは Vercel のビルドの最初に流す](database-environments/0002-migrate-in-vercel-build.md)
-- [0003：開発用 DB は手元の Docker で立て、テスト用とは compose ファイルを分ける](database-environments/0003-local-docker-dev-db.md)
+- [0003：開発用 DB は手元の Docker で立てる](database-environments/0003-local-docker-dev-db.md)
+- [0004：開発用とテスト用の DB は、compose ファイルを分けて立てる](database-environments/0004-separate-compose-files.md)
