@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { toNameKey } from "@/features/whisky/name-key";
 
-// 国・地域・樽の値域（→ ADR category-and-origin/0003・cask/0001）。値の追加にマイグレーションは要らない。
+// 国・地域・樽の値域（→ ADR category-and-origin/0004・cask/0001）。値の追加にマイグレーションは要らない。
 export const COUNTRIES = [
   "スコットランド",
   "アイルランド",
@@ -54,6 +54,7 @@ const quantitySchema = z
   .min(1, QUANTITY_MESSAGE)
   .max(99, QUANTITY_MESSAGE);
 
+// 地域はスコットランドのときだけ（→ ADR category-and-origin/0003）。
 const regionNeedsScotland = ({
   country,
   region,

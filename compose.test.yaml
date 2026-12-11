@@ -1,5 +1,5 @@
 # テスト用の DB（→ ADR testing/0004）。開発用の DB は compose.yaml。
-# 開発用と別のプロジェクトにして、片方の up や down がもう片方に触らないようにする。
+# 開発用と別のプロジェクトにして、片方の up や down がもう片方に触らないようにする（→ ADR database-environments/0004）。
 name: mycellar-test
 
 services:

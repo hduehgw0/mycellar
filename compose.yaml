@@ -1,4 +1,4 @@
-# 開発用の DB（→ ADR database-environments/0003）。テスト用の DB は compose.test.yaml。
+# 開発用の DB（→ ADR database-environments/0003）。テスト用の DB は compose.test.yaml（→ ADR database-environments/0004）。
 name: mycellar-dev
 
 services:
