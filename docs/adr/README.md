@@ -96,10 +96,17 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0002：産地を `region`、その下位区分を `subRegion` で持つ](category-and-origin/0002-region-and-subregion.md)
 - [0003：国を `country`、地域を `region` とする（category-and-origin/0002 の更新）](category-and-origin/0003-country-and-region.md)
 - [0004：国と地域の値は、zod の固定リストで持つ](category-and-origin/0004-fixed-country-and-region-lists.md)
+- [0005：種類と産地区分を列に持つ（category-and-origin/0001 の更新）](category-and-origin/0005-category-and-origin-category.md)
+- [0006：国と地域を、製品から蒸溜所・ブランド・ボトラーに移す（category-and-origin/0003 の更新）](category-and-origin/0006-country-and-region-on-makers.md)
+
+### distillery-brand-bottler
+
+- [0001：蒸溜所・ブランド・ボトラーを表にする（product-and-bottle/0002 の一部の更新）](distillery-brand-bottler/0001-tables-for-makers.md)
 
 ### cask
 
 - [0001：樽を固定リストで持つ](cask/0001-fixed-cask-list.md)
+- [0002：樽はラベルどおりの短い文で持つ（cask/0001 の更新）](cask/0002-cask-as-label-text.md)
 
 ### age
 

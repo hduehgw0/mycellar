@@ -1,6 +1,6 @@
 # 製品と所有を分ける（product-and-bottle/0001 の更新）
 
-- **ステータス**：採用（2026-09-24）。product-and-bottle/0001 を置き換え
+- **ステータス**：採用（2026-09-24）。product-and-bottle/0001 を置き換え → **蒸溜所などのマスタテーブルを見送った部分は、distillery-brand-bottler/0001 で置き換え（2026-12-15）**
 - **文脈**：product-and-bottle/0001 は個人利用・数百件を前提に正規化を見送り、`Bottle` 1 行＝ 1 種類＋`quantity` とした。その結果、同一性の判定キー（product-identity/0001）を書き込みのたびに本文だけから作り直す必要が生じ、PATCH が全項目必須になった（backend/0004・#96）。
 - **決定**：`Whisky`（製品）と `UserBottle`（手元のボトル）の 2 テーブルに分ける。
 - **検討した代替案**：
