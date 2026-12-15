@@ -89,6 +89,7 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0001：同一性は導出列に持ち、DB の一意制約で保証する](product-identity/0001-identity-key.md)
 - [0002：同一性は製品名の正規化列で判定する（product-identity/0001 の更新）](product-identity/0002-name-key.md)
 - [0003：同じ製品名は保存を止め、既存の製品へ辿れるようにする](product-identity/0003-block-duplicate-names.md)
+- [0004：容量違いは別の製品にする](product-identity/0004-volume-on-product.md)
 
 ### category-and-origin
 
@@ -102,6 +103,8 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 ### distillery-brand-bottler
 
 - [0001：蒸溜所・ブランド・ボトラーを表にする（product-and-bottle/0002 の一部の更新）](distillery-brand-bottler/0001-tables-for-makers.md)
+- [0002：ボトラーは独立系だけを入れ、オフィシャルは空にする](distillery-brand-bottler/0002-independent-bottlers-only.md)
+- [0003：蒸溜所は、明かされた物だけを製品に紐づける](distillery-brand-bottler/0003-link-only-disclosed-distilleries.md)
 
 ### cask
 
@@ -112,9 +115,17 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 
 - [0001：年数の「NAS」と「未確認」を `isNas` 列で区別する](age/0001-is-nas-flag.md)
 
+### tasting-note
+
+- [0001：味はタグを別の表に持ち、強さを付けない](tasting-note/0001-flavor-tags.md)
+
 ### validation
 
 - [0001：値の妥当性は zod で守り、DB に CHECK 制約を置かない](validation/0001-zod-not-check-constraints.md)
+
+### account-deletion
+
+- [0001：アカウントの削除は、アプリが子から順に消す](account-deletion/0001-delete-children-first-in-app.md)
 
 ### testing
 
