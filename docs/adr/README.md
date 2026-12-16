@@ -89,7 +89,7 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0001：同一性は導出列に持ち、DB の一意制約で保証する](product-identity/0001-identity-key.md)
 - [0002：同一性は製品名の正規化列で判定する（product-identity/0001 の更新）](product-identity/0002-name-key.md)
 - [0003：同じ製品名は保存を止め、既存の製品へ辿れるようにする](product-identity/0003-block-duplicate-names.md)
-- [0004：容量違いは別の製品にする](product-identity/0004-volume-on-product.md)
+- [0004：製品は、売られている製品 1 つを 1 行で持つ](product-identity/0004-one-row-per-product-on-sale.md)
 
 ### category-and-origin
 
@@ -97,14 +97,17 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0002：産地を `region`、その下位区分を `subRegion` で持つ](category-and-origin/0002-region-and-subregion.md)
 - [0003：国を `country`、地域を `region` とする（category-and-origin/0002 の更新）](category-and-origin/0003-country-and-region.md)
 - [0004：国と地域の値は、zod の固定リストで持つ](category-and-origin/0004-fixed-country-and-region-lists.md)
-- [0005：種類と産地区分を列に持つ（category-and-origin/0001 の更新）](category-and-origin/0005-category-and-origin-category.md)
+- [0005：分類は、種類と産地区分の 2 列で持つ（category-and-origin/0001 の更新）](category-and-origin/0005-category-and-origin-category.md)
 - [0006：国と地域を、製品から蒸溜所・ブランド・ボトラーに移す（category-and-origin/0003 の更新）](category-and-origin/0006-country-and-region-on-makers.md)
 
-### distillery-brand-bottler
+### distillery
 
-- [0001：蒸溜所・ブランド・ボトラーを表にする（product-and-bottle/0002 の一部の更新）](distillery-brand-bottler/0001-tables-for-makers.md)
-- [0002：ボトラーは独立系だけを入れ、オフィシャルは空にする](distillery-brand-bottler/0002-independent-bottlers-only.md)
-- [0003：蒸溜所は、明かされた物だけを製品に紐づける](distillery-brand-bottler/0003-link-only-disclosed-distilleries.md)
+- [0001：蒸溜所は、製品と多対多にする](distillery/0001-many-to-many-with-products.md)
+- [0002：蒸溜所は、明かされた物だけを製品に紐づける](distillery/0002-link-only-disclosed-distilleries.md)
+
+### bottler
+
+- [0001：ボトラーは独立系だけを入れ、オフィシャルは空にする](bottler/0001-independent-bottlers-only.md)
 
 ### cask
 
