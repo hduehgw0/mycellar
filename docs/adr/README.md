@@ -98,7 +98,7 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0003：国を `country`、地域を `region` とする（category-and-origin/0002 の更新）](category-and-origin/0003-country-and-region.md)
 - [0004：国と地域の値は、zod の固定リストで持つ](category-and-origin/0004-fixed-country-and-region-lists.md)
 - [0005：分類は、種類と産地区分の 2 列で持つ（category-and-origin/0001 の更新）](category-and-origin/0005-category-and-origin-category.md)
-- [0006：国と地域を、製品から蒸溜所・ブランド・ボトラーに移す（category-and-origin/0003 の更新）](category-and-origin/0006-country-and-region-on-makers.md)
+- [0006：国や地域を、製品から蒸溜所・ブランド・ボトラーに移す（category-and-origin/0003 の更新）](category-and-origin/0006-country-and-region-on-makers.md)
 
 ### distillery
 
