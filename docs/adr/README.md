@@ -5,18 +5,18 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 ## 読み方
 
 - **記録は当時の判断であって、現在の前提ではない。** 要件と噛み合わないと感じたら、記録に合わせて要件を削らず、記録の側を疑い、開発者に提示する
-- 決定が変わったら書き換えず、新しい ADR で置き換える（例：auth/0002 → auth/0003）。古い ADR は状態の行だけ直す
-- 論点が混ざっていた ADR は、分けて別のファイルにした。分けた ADR は、元の日付と状態を写している
-- 番号は #198 で一度だけ、フォルダの中で決めた日の順に振り直した。それより前の Issue・PR・コミットに出てくる番号は、その時点の `docs/adr` で読む。以後は振り直さない
+- 置き換えられた ADR は、ステータスの行から新しい ADR をたどる
 
 ## 書き方
 
 - ADR にするのは、選ばなかった案がある・後から変えると高くつく・「なぜ？」と聞かれそう・docs やコードから理由が分からない、のどれかに当てはまる決定
 - 論点ごとのフォルダに、1 つの決定を 1 ファイルで置く。フォルダの名前は英語で、名前だけで何の話か 1 つに決まるようにする
+- 論点が混ざっている ADR は、分けて別のファイルにする。分けても、ステータスは元のまま（決めた日も変えない）
 - ファイル名は `NNNN-<決めたこと>.md`（英語・小文字・ハイフン）。番号はフォルダごとに 0001 から振る
 - 参照は `<フォルダ>/NNNN` と書く（例：auth/0003）
 - 形式は軽量（ステータス／文脈／決定／検討した代替案／結果）
 - **簡潔にわかりやすく書く。長い ADR は読まれず、記録の目的を果たさない。** 分量は判断の重さに見合わせる
+- 決定が変わったら、新しい ADR で置き換え、古い ADR のステータスに書く（例：auth/0002 → auth/0003）。決定の一部だけが変わるときも、新しい ADR で全体を置き換え、変わらない所は「変えない」と書く。それ以外は、その ADR をそのまま直す
 - ADR を足したら、下の一覧にも足す
 
 ## 一覧
@@ -89,6 +89,7 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0001：同一性は導出列に持ち、DB の一意制約で保証する](product-identity/0001-identity-key.md)
 - [0002：同一性は製品名の正規化列で判定する（product-identity/0001 の更新）](product-identity/0002-name-key.md)
 - [0003：同じ製品名は保存を止め、既存の製品へ辿れるようにする](product-identity/0003-block-duplicate-names.md)
+- [0004：製品は、売られている製品 1 つを 1 行で持つ](product-identity/0004-one-row-per-product-on-sale.md)
 
 ### category-and-origin
 
@@ -96,14 +97,30 @@ ADR（Architecture Decision Record）は、「なぜその選択をしたか」�
 - [0002：産地を `region`、その下位区分を `subRegion` で持つ](category-and-origin/0002-region-and-subregion.md)
 - [0003：国を `country`、地域を `region` とする（category-and-origin/0002 の更新）](category-and-origin/0003-country-and-region.md)
 - [0004：国と地域の値は、zod の固定リストで持つ](category-and-origin/0004-fixed-country-and-region-lists.md)
+- [0005：分類は、種類と産地区分の 2 列で持つ（category-and-origin/0001 の更新）](category-and-origin/0005-category-and-origin-category.md)
+- [0006：国や地域を、製品から蒸溜所・ブランド・ボトラーに移す（category-and-origin/0003 の更新）](category-and-origin/0006-country-and-region-on-makers.md)
+
+### distillery
+
+- [0001：蒸溜所は、製品と多対多にする](distillery/0001-many-to-many-with-products.md)
+- [0002：蒸溜所は、明かされた物だけを製品に紐づける](distillery/0002-link-only-disclosed-distilleries.md)
+
+### bottler
+
+- [0001：ボトラーは独立系だけを入れ、オフィシャルは空にする](bottler/0001-independent-bottlers-only.md)
 
 ### cask
 
 - [0001：樽を固定リストで持つ](cask/0001-fixed-cask-list.md)
+- [0002：樽はラベルどおりの短い文で持つ（cask/0001 の更新）](cask/0002-cask-as-label-text.md)
 
 ### age
 
 - [0001：年数の「NAS」と「未確認」を `isNas` 列で区別する](age/0001-is-nas-flag.md)
+
+### tasting-note
+
+- [0001：味はタグを別の表に持ち、強さを付けない](tasting-note/0001-flavor-tags.md)
 
 ### validation
 
